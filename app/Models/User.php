@@ -45,4 +45,36 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public function friendships() 
+    {
+        return $this->hasMany(Friendship::class, 'user_id');
+    }
+
+    public function friendRequests()
+    {
+        return $this->hasMany(Friendship::class, 'friend_id');
+    }
+
+    public function friendsOfMine()
+    {
+        return $this->belongsToMany(User::class, 'friendships', 'user_id', 'friend_id')
+                    ->wherePivot('status', 'accepted');
+    }
+
+    public function friendOf()
+    {
+        return $this->belongsToMany(User::class, 'friendships', 'friend_id', 'user_id')
+                    ->wherePivot('status', 'accepted');
+    }
+
+    public function groups()
+    {
+        return $this->belongsToMany(Group::class, 'group_members', 'user_id', 'group_id');
+    }
+
+    public function friends()
+    {
+        return $this->friendsOfMine->merge($this->friendOf);
+    }
 }

@@ -21,6 +21,9 @@
                     <x-nav-link :href="route('friend')" :active="request()->routeIs('friend')">
                         {{ __('Friends') }}
                     </x-nav-link>
+                    <x-nav-link :href="route('friend.request')" :active="request()->routeIs('friend.request')">
+                        {{ __('Friend Requests') }}
+                    </x-nav-link>
                 </div>
             </div>
 
@@ -89,6 +92,9 @@
             </x-responsive-nav-link>
             <x-responsive-nav-link :href="route('friend')" :active="request()->routeIs('friend')">
                 {{ __('Friends') }}
+            </x-responsive-nav-link>
+            <x-responsive-nav-link :href="route('friend.request')" :active="request()->routeIs('friend.request')">
+                {{ __('Friend Requests') }}
             </x-responsive-nav-link>
         </div>
 

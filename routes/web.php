@@ -20,6 +20,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/friends', function () {
         return view('friend');
     })->name('friend');
+
+    Route::get('/friend/requests', function () {
+        return view('friend-request');
+    })->name('friend.request');
 });
 
 Route::middleware('auth')->group(function () {

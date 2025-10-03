@@ -10,6 +10,12 @@ class Friendship extends Model
     /** @use HasFactory<\Database\Factories\FriendshipFactory> */
     use HasFactory;
 
+    protected $fillable = [
+        'user_id',
+        'friend_id',
+        'status',
+    ];
+
     public function requester()
     {
         return $this->belongsTo(User::class, 'user_id');

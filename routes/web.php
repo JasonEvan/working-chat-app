@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\FriendController;
+use App\Http\Controllers\FriendRequestController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
@@ -17,13 +19,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
         return view('chat');
     })->name('chat');
 
-    Route::get('/friends', function () {
-        return view('friend');
-    })->name('friend');
+    Route::get('/friends', [FriendController::class, 'index'])->name('friend');
+    Route::post('/friends', [FriendController::class, 'store'])->name('friend.send');
 
-    Route::get('/friend/requests', function () {
-        return view('friend-request');
-    })->name('friend.request');
+    Route::get('/friend/requests', [FriendRequestController::class, 'index'])->name('friend.request');
+    Route::patch('/friend/requests/{friendship}/accept', [FriendRequestController::class, 'accept'])->name('friend.request.accept');
+    Route::patch('/friend/requests/{friendship}/reject', [FriendRequestController::class, 'reject'])->name('friend.request.reject');
 });
 
 Route::middleware('auth')->group(function () {

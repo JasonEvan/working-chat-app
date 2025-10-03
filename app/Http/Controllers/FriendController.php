@@ -12,15 +12,7 @@ class FriendController extends Controller
     {
         $user = $request->user();
 
-        $myFriends = Friendship::with('friend')
-            ->where('user_id', $user->id)
-            ->get();
-
-        $friendsOf = Friendship::with('requester')
-            ->where('friend_id', $user->id)
-            ->get();
-
-        $allFriendship = $myFriends->merge($friendsOf);
+        $allFriendship = $user->getAllFriendships();
 
         return view('friend', [
             'friends' => $allFriendship,

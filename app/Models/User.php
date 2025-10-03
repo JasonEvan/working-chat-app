@@ -77,4 +77,15 @@ class User extends Authenticatable
     {
         return $this->friendsOfMine->merge($this->friendOf);
     }
+
+    public function getAllFriendships()
+    {
+        return Friendship::with(['requester', 'friend'])
+                    ->where(function ($query) {
+                        $query->where('user_id', $this->id)
+                              ->orWhere('friend_id', $this->id);
+                    })
+                    ->latest()
+                    ->get();
+    }
 }

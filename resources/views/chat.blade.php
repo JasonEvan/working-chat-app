@@ -33,5 +33,14 @@
         @else
             <p class="text-black dark:text-white">Mulai chat dengan temanmu!</p>
         @endif
+
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                window.Echo.private("private.chat.{{ Auth::user()->id }}")
+                    .listen('SendPrivateMessage', function(e) {
+                        Alpine.store('privateChat').getMessage(e);
+                    })
+            })
+        </script>
     </div>
 </x-chat-layout>

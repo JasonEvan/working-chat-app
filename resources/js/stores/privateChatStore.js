@@ -58,5 +58,18 @@ export default {
                 // Broadcast the message via reverb
             }
         });
+    },
+
+    getMessage({ content, sender_id, receiver_id, created_at }) {
+        const optimisticNewData = {
+            sender_id,
+            receiver_id,
+            group_id: null,
+            content,
+            status: 'sent',
+            created_at,
+        };
+
+        this.messages = [...this.messages, optimisticNewData];
     }
 }

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Events\SendPrivateMessage;
 use App\Models\Message;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -50,6 +51,8 @@ class ChatController extends Controller
         }
 
         Message::create($request->all());
+
+        broadcast(new SendPrivateMessage($request->input('sender_id'), $request->input('receiver_id'), $request->input('content'), $request->input('created_at')));
 
         return response()->json(['status' => 'Message Sent!'], 201);
     }

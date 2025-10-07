@@ -26,14 +26,16 @@ export default {
         this.newMessage = "";
 
         // Optimistically add the message to the chat
-        this.messages.push({
+        const optimisticNewData = {
             sender_id: this.authId,
             receiver_id: this.userId,
             group_id: null,
             content,
             status: 'sent',
             created_at: new Date().toISOString(),
-        });
+        };
+
+        this.messages = [...this.messages, optimisticNewData];
 
         // Send the message to the server
         fetch(`/chats/${this.userId}`, {

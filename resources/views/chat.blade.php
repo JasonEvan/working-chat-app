@@ -12,7 +12,14 @@
             <div class="flex flex-col h-full space-y-2" x-data>
                 <p class="text-black dark:text-white">{{ $user->name }}</p>
                 <div class="flex flex-col space-y-2 h-[450px] overflow-y-auto"
-                    x-init='$store.privateChat.registerData({{ Auth::user()->id }}, {{ $user->id }}, @json($messages))'>
+                    x-init='$store.privateChat.registerData({{ Auth::user()->id }}, {{ $user->id }}, @json($messages))'
+                    x-ref="chatBox"
+                    x-effect="
+                        $store.privateChat.messages;
+                        $nextTick(() => {
+                            $refs.chatBox.scrollTop = $refs.chatBox.scrollHeight;
+                        });
+                    ">
                     <x-chats.bubble-chat />
                 </div>
                 <div class="flex items-center">

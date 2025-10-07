@@ -1,4 +1,4 @@
-<x-chat-layout>
+<x-friend-layout>
     <div class="flex flex-col py-12 px-3 space-y-2 flex-1">
         <x-chats.add-friend />
 
@@ -16,17 +16,24 @@
 
                     <div
                         class="p-4 sm:p-8 bg-gray-300 dark:bg-gray-600 shadow sm:rounded-lg flex justify-between items-center">
-                        <p class="text-white">{{ $otherUser->name }}</p>
-                        <x-chats.chip :status="$friend->status">
-                            {{ $friend->status }}
-                        </x-chats.chip>
+                        <p class="text-black dark:text-white">{{ $otherUser->name }}</p>
+                        <div class="flex items-center space-x-4">
+                            @if ($friend->status === 'accepted')
+                                <a href="{{ route('chat', $otherUser->id) }}">
+                                    <i class="fa-regular fa-message dark:text-white text-black text-2xl"></i>
+                                </a>
+                            @endif
+                            <x-chats.chip :status="$friend->status">
+                                {{ $friend->status }}
+                            </x-chats.chip>
+                        </div>
                     </div>
                 @empty
                     <div class="p-4 sm:p-8 bg-gray-300 dark:bg-gray-600 shadow sm:rounded-lg">
-                        <p class="text-white">{{ __('No Friend Added') }}</p>
+                        <p class="text-black dark:text-white">{{ __('No Friend Added') }}</p>
                     </div>
                 @endforelse
             </div>
         </div>
     </div>
-</x-chat-layout>
+</x-friend-layout>

@@ -1,4 +1,4 @@
-<x-chat-layout>
+<x-friend-layout>
     <div class="flex flex-col py-12 px-3 flex-1">
         <div class="p-4 sm:p-8 bg-white dark:bg-gray-800 shadow sm:rounded-lg">
             <p class="text-black dark:text-white">Daftar Teman Meminta</p>
@@ -6,7 +6,7 @@
                 @forelse ($friendRequests as $friendRequest)
                     <div
                         class="p-4 sm:p-8 bg-gray-300 dark:bg-gray-600 shadow sm:rounded-lg flex justify-between items-center">
-                        <p class="text-white">{{ $friendRequest->requester->name }}</p>
+                        <p class="text-black dark:text-white">{{ $friendRequest->requester->name }}</p>
                         <div class="flex gap-7">
                             <form action="{{ route('friend.request.accept', $friendRequest->id) }}" method="post">
                                 @csrf
@@ -26,10 +26,10 @@
                     </div>
                 @empty
                     <div class="p-4 sm:p-8 bg-gray-300 dark:bg-gray-600 shadow sm:rounded-lg">
-                        <p class="text-white">{{ __('No Friend Request') }}</p>
+                        <p class="text-black dark:text-white">{{ __('No Friend Request') }}</p>
                     </div>
                 @endforelse
             </div>
         </div>
     </div>
-</x-chat-layout>
+</x-friend-layout>

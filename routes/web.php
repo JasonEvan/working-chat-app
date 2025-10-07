@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ChatController;
 use App\Http\Controllers\FriendController;
 use App\Http\Controllers\FriendRequestController;
 use App\Http\Controllers\ProfileController;
@@ -15,9 +16,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
         return view('dashboard');
     })->name('dashboard');
 
-    Route::get('/chats', function () {
-        return view('chat');
-    })->name('chat');
+    Route::get('/chats/{user?}', [ChatController::class, 'index'])->name('chat');
+    Route::post('/chats/{user}', [ChatController::class, 'store'])->name('chat.store');
 
     Route::get('/friends', [FriendController::class, 'index'])->name('friend');
     Route::post('/friends', [FriendController::class, 'store'])->name('friend.send');
